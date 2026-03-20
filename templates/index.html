@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    {% load static %}
+    <meta charset="utf-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+  </head>
+  <body>
+    <div class="center profile-card">
+      <h1>Welcome!</h1>
+      <div class="user-details">
+        <div class="detail-item">
+          <label>Name</label>
+          <p>{% if user.first_name %}{{ user.first_name }} {{ user.last_name }}{% else %}{{ user.username }}{% endif %}</p>
+        </div>
+        <div class="detail-item">
+          <label>Email</label>
+          <p>{{ user.email }}</p>
+        </div>
+        <div class="detail-item">
+          <label>Username</label>
+          <p>{{ user.username }}</p>
+        </div>
+      </div>
+      <div class="action-btn">
+          <a href="{% url 'logout' %}"><button type="button" class="logout-btn">Logout</button></a>
+      </div>
+    </div>
+  </body>
+</html>
